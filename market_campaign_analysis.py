@@ -4,7 +4,6 @@ Analyzes advertising performance across platforms to identify the most effective
 """
 
 import re
-import glob
 from pathlib import Path
 
 import numpy as np
@@ -25,14 +24,13 @@ def load_dataset(path):
 DATA_DIR = Path('data')
 DATA_DIR.mkdir(exist_ok=True)
 
-# Find available data files
-data_files = [f for f in glob.glob(str(DATA_DIR / '**' / '*'), recursive=True) 
-              if f.lower().endswith(('.csv', '.xlsx', '.xls'))]
+# Load specific data file
+data_file = DATA_DIR / 'ppc_campaign_performance_data.xlsx'
 
-if not data_files:
-    raise FileNotFoundError('No CSV or Excel file found in data directory.')
+if not data_file.exists():
+    raise FileNotFoundError(f'Data file not found: {data_file}')
 
-raw_df = load_dataset(data_files[0])
+raw_df = load_dataset(data_file)
 print(f'Dataset loaded: {raw_df.shape[0]:,} rows, {raw_df.shape[1]:,} columns')
 
 
